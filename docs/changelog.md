@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.
 
 ### Fixed
 
+* The `def_list` extension no longer renders the second and later blocks of a
+  definition as a code block when the definition list is in a list item.
 * The `admonition` extension now checks for `admonition` as a distinct class
   name instead of matching any class containing `admonition`, so an indented
   block after a `div` such as `<div class="not-admonition">` is no longer

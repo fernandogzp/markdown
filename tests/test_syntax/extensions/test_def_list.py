@@ -323,6 +323,86 @@ class TestDefList(TestCase):
             extensions=['def_list', 'admonition']
         )
 
+    def test_multiple_paragraphs_in_a_definition_in_a_list_item(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                '''
+                - item
+
+                    term
+
+                    :   definition
+
+                        second paragraph
+
+                    paragraph in the list item
+                '''
+            ),
+            self.dedent(
+                '''
+                <ul>
+                <li>
+                <p>item</p>
+                <dl>
+                <dt>term</dt>
+                <dd>
+                <p>definition</p>
+                <p>second paragraph</p>
+                </dd>
+                </dl>
+                <p>paragraph in the list item</p>
+                </li>
+                </ul>
+                '''
+            ),
+            extensions=['def_list']
+        )
+
+    def test_list_in_a_definition_in_a_nested_list_item(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                '''
+                1. one
+
+                    - two
+
+                        term
+                        :   definition
+
+                            - three
+
+                                four
+                '''
+            ),
+            self.dedent(
+                '''
+                <ol>
+                <li>
+                <p>one</p>
+                <ul>
+                <li>
+                <p>two</p>
+                <dl>
+                <dt>term</dt>
+                <dd>
+                <p>definition</p>
+                <ul>
+                <li>
+                <p>three</p>
+                <p>four</p>
+                </li>
+                </ul>
+                </dd>
+                </dl>
+                </li>
+                </ul>
+                </li>
+                </ol>
+                '''
+            ),
+            extensions=['def_list']
+        )
+
 
 class TestDefListNestingLimit(TestCase):
 

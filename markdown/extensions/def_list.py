@@ -119,12 +119,14 @@ class DefListExtension(Extension):
 
         | Class Instance                                                              | Registry                                                         | Name   | Priority |
         | --------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------ | :------: |
-        | [`DefListIndentProcessor`][markdown.extensions.def_list.DefListIndentProcessor] | [`blockprocessors`][markdown.blockprocessors.build_block_parser] | `defindent` | `85` |
+        | [`DefListIndentProcessor`][markdown.extensions.def_list.DefListIndentProcessor] | [`blockprocessors`][markdown.blockprocessors.build_block_parser] | `defindent` | `95` |
         | [`DefListProcessor`][markdown.extensions.def_list.DefListProcessor] | [`blockprocessors`][markdown.blockprocessors.build_block_parser] | `deflist` | `25` |
 
         """
         # flake8: noqa: E501 116-119
-        md.parser.blockprocessors.register(DefListIndentProcessor(md.parser), 'defindent', 85)
+        # Run before the `indent` processor, which does not know about `dl` elements and would
+        # render the later blocks of a definition list inside a list item as code.
+        md.parser.blockprocessors.register(DefListIndentProcessor(md.parser), 'defindent', 95)
         md.parser.blockprocessors.register(DefListProcessor(md.parser), 'deflist', 25)
 
 
